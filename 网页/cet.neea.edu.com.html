@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国教育考试网 - 四六级成绩查询</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 二级头部 -->
+    <div class="secondary-header">
+        <div class="lightning-icon"></div>
+        <div class="header-title">全国大学英语四、六级考试(含口试)</div>
+        <div class="header-actions">
+            <div class="folder-icon"></div>
+            <div class="refresh-icon"></div>
+        </div>
+    </div>
+
+    <!-- 主导航栏 -->
+    <div class="primary-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <img src="icons/logo.png" alt="NEEA" class="logo-image">
+                <div class="logo-text">中国教育考试网</div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">首页 <span class="arrow">▼</span></a>
+                <a href="#" class="nav-link">考试资讯 <span class="arrow">▼</span></a>
+                <a href="#" class="nav-link">公示公告 <span class="arrow">▼</span></a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="search-icon"></div>
+            <div class="menu-icon">☰</div>
+        </div>
+    </div>
+
+    <!-- 面包屑和用户操作 -->
+    <div class="breadcrumb-section">
+        <div class="breadcrumb">首页 > 成绩查询</div>
+        <div class="user-actions">
+            <img src="icons/个人中心.png" alt="个人中心" class="user-icon">
+            <span>个人中心</span>
+            <span class="separator">|</span>
+            <span>退出</span>
+        </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="main-content">
+        <!-- 登录查询界面 -->
+        <div id="login-section" class="content-section">
+            <div class="section-title">全国大学英语四、六级考试(含口试) 成绩查询</div>
+            
+            <div class="form-card">
+                <div class="form-field">
+                    <label for="exam-subject">考试科目</label>
+                    <select id="exam-subject" name="exam-subject">
+                        <option value="">请选择考试科目</option>
+                        <option value="CET4">全国大学英语四级考试(CET4)</option>
+                        <option value="CET6">全国大学英语六级考试(CET6)</option>
+                    </select>
+                </div>
+                
+                <div class="form-field">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" value="徐远桥" placeholder="请输入姓名">
+                </div>
+                
+                <div class="form-field">
+                    <label for="id-number">证件号码</label>
+                    <input type="text" id="id-number" name="id-number" value="42108120050212063X" placeholder="请输入证件号码">
+                </div>
+                
+                <button type="button" class="query-btn" onclick="queryScores()">查询</button>
+            </div>
+            
+            <div class="warm-reminder">
+                <h3>温馨提示:</h3>
+                <ol>
+                    <li>姓名和证件号码默认为本人中国教育考试网的账号信息。</li>
+                    <li>姓名和证件号码如与报考时不一致可在查询输入框修改,只能修改其中一项。</li>
+                </ol>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">常见问题</a> | <a href="#">联系我们</a>
+            </div>
+        </div>
+
+        <!-- 成绩结果界面 -->
+        <div id="result-section" class="content-section" style="display: none;">
+            <div class="section-title">全国大学英语六级考试(CET6)成绩列表</div>
+            
+            <div class="user-info-card">
+                <div class="info-row">
+                    <span class="label">姓名</span>
+                    <span class="value" id="result-name">徐远桥</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">证件号码</span>
+                    <span class="value" id="result-id">42108120050212063X</span>
+                </div>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-header">
+                    <span class="exam-period" id="current-period">2025年下半年</span>
+                    <div class="period-selector">
+                        <span class="expand-icon" id="period-toggle">▼</span>
+                        <div class="period-dropdown" id="period-dropdown">
+                            <div class="period-option" data-period="2025年下半年">2025年下半年</div>
+                            <div class="period-option" data-period="2025年上半年">2025年上半年</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="score-details" id="score-details">
+                    <!-- 成绩详情将通过JavaScript动态更新 -->
+                </div>
+                <div class="score-actions">
+                    <button class="btn-outline">查看详情</button>
+                    <button class="btn-primary">下载成绩单</button>
+                </div>
+            </div>
+            
+            <div class="notes">
+                <p>注：</p>
+                <ol>
+                    <li>自2016年起，CET4、CET6口试成绩分为A、B、C、D四个等级。</li>
+                    <li>2016年6月及以后各次CET4、CET6口试成绩，可在本网站查询。</li>
+                </ol>
+            </div>
+            
+            <div class="main-actions">
+                <button class="btn-primary" onclick="backToQuery()">返回继续查询</button>
+                <button class="btn-outline">补办成绩证明</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="footer-top">
+            <a href="#">网站地图</a> | <a href="#">关于我们</a>
+        </div>
+        <div class="footer-info">
+            <div class="organizer">
+                <img src="icons/事业单位.png" alt="事业单位" class="shield-icon">
+                <span>主办单位: 教育部教育考试院</span>
+            </div>
+            <div class="icp">
+                <span>京ICP备05064772号-1</span>
+            </div>
+            <div class="security">
+                <img src="icons/网安.png" alt="网安" class="police-badge">
+                <span>京公网安备11040202430017号</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html> 

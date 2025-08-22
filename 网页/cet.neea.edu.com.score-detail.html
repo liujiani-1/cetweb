@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩详情 - 全国大学英语四、六级考试</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .detail-page {
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .detail-header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+        }
+        
+        .detail-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+        
+        .detail-content {
+            padding: 16px;
+        }
+        
+        .score-report-section {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1976d2;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .score-item:last-child {
+            border-bottom: none;
+        }
+        
+        .score-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .score-value {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .total-score {
+            color: #e74c3c;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .component-score {
+            color: #3498db;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .oral-score {
+            color: #e74c3c;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .info-message {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #1976d2;
+        }
+        
+        .info-message a {
+            color: #1976d2;
+            text-decoration: underline;
+        }
+        
+        .return-btn {
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .return-btn:hover {
+            background: #1565c0;
+        }
+        
+        .footer {
+            background: white;
+            padding: 20px 16px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+        
+        .footer a {
+            color: #999;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: #666;
+        }
+        
+        .organizer {
+            margin-top: 8px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-page">
+        <!-- 详情页头部 -->
+        <div class="detail-header">
+            <h1 class="detail-title">全国大学英语四、六级考试(含口试)成绩</h1>
+        </div>
+        
+        <!-- 详情内容 -->
+        <div class="detail-content">
+                    <!-- 成绩报告单编号 -->
+        <div class="score-report-section">
+            <h2 class="section-title">成绩报告单编号</h2>
+            <div class="score-item">
+                <span class="score-label">编号</span>
+                <span class="score-value" id="report-number">242131019003036</span>
+            </div>
+        </div>
+        
+        <!-- 笔试成绩 -->
+        <div class="score-report-section">
+            <h2 class="section-title">笔试成绩</h2>
+            <div class="score-item">
+                <span class="score-label">准考证号</span>
+                <span class="score-value" id="written-ticket">310192242100209</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">总分</span>
+                <span class="score-value total-score" id="written-total-score">577</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">听力</span>
+                <span class="score-value component-score" id="listening-score">202</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">阅读</span>
+                <span class="score-value component-score" id="reading-score">208</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">写作和翻译</span>
+                <span class="score-value component-score" id="writing-score">167</span>
+            </div>
+        </div>
+        
+        <!-- 口试成绩 -->
+        <div class="score-report-section">
+            <h2 class="section-title">口试成绩</h2>
+            <div class="score-item">
+                <span class="score-label">准考证号</span>
+                <span class="score-value" id="oral-ticket">F24331019110236</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">成绩</span>
+                <span class="score-value oral-score" id="oral-score">优秀</span>
+            </div>
+        </div>
+            
+            <!-- 说明信息 -->
+            <div class="info-message">
+                您在报名期间已选择不需要纸质成绩报告单，8月16日6时至8月18日17时可再次登录报名网站(<a href="https://cet-bm.neea.edu.cn" target="_blank">cet-bm.neea.edu.cn</a>)进行修改。
+            </div>
+            
+            <!-- 返回按钮 -->
+            <button class="return-btn" onclick="goBack()">返回</button>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="footer">
+            <div>
+                <a href="#">网站地图</a> | <a href="#">关于我们</a>
+            </div>
+            <div class="organizer">
+                主办单位：教育部教育考试院
+            </div>
+            <div class="organizer">
+                京ICP备05064772号-1 | 京公网安备11040202430017号
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取URL参数中的成绩信息
+        function getScoreFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const period = urlParams.get('period') || '2025年下半年';
+            
+            // 根据时期设置不同的成绩数据
+            const scoreData = {
+                '2025年下半年': {
+                    reportNumber: '242131019003036',
+                    writtenTicket: '310192242100209',
+                    writtenTotal: '577',
+                    listening: '202',
+                    reading: '208',
+                    writing: '167',
+                    oralTicket: 'F24331019110236',
+                    oralScore: '优秀'
+                },
+                '2025年上半年': {
+                    reportNumber: '241131019003035',
+                    writtenTicket: '310192241100208',
+                    writtenTotal: '534',
+                    listening: '185',
+                    reading: '195',
+                    writing: '154',
+                    oralTicket: '--',
+                    oralScore: '--'
+                }
+            };
+            
+            const data = scoreData[period] || scoreData['2025年下半年'];
+            
+            // 更新页面显示
+            document.getElementById('report-number').textContent = data.reportNumber;
+            document.getElementById('written-ticket').textContent = data.writtenTicket;
+            document.getElementById('written-total-score').textContent = data.writtenTotal;
+            document.getElementById('listening-score').textContent = data.listening;
+            document.getElementById('reading-score').textContent = data.reading;
+            document.getElementById('writing-score').textContent = data.writing;
+            document.getElementById('oral-ticket').textContent = data.oralTicket;
+            document.getElementById('oral-score').textContent = data.oralScore;
+            
+            // 更新页面标题显示当前时期
+            const titleElement = document.querySelector('.detail-title');
+            if (titleElement) {
+                titleElement.textContent = `全国大学英语四、六级考试(含口试)成绩 - ${period}`;
+            }
+        }
+        
+        // 返回成绩列表界面
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            getScoreFromURL();
+        });
+    </script>
+</body>
+</html> 

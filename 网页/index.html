@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩查询系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="icons/logo.png" alt="Logo" class="logo">
+                <span class="brand-text">成绩查询系统</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active">首页</a>
+                <a href="#" class="nav-link">成绩查询</a>
+                <a href="#" class="nav-link">个人中心</a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎横幅 -->
+            <section class="welcome-banner">
+                <div class="banner-content">
+                    <h1 class="banner-title">欢迎使用成绩查询系统</h1>
+                    <p class="banner-subtitle">快速查询您的学习成果，掌握学习进度</p>
+                    <button class="cta-button" onclick="scrollToQuery()">立即查询</button>
+                </div>
+                <div class="banner-image">
+                    <img src="6e109063e17d764ecc5c2496671a1ce4.jpg" alt="学习场景">
+                </div>
+            </section>
+
+            <!-- 成绩查询表单 -->
+            <section class="query-section" id="querySection">
+                <div class="section-header">
+                    <h2>成绩查询</h2>
+                    <p>请输入您的学号和姓名进行查询</p>
+                </div>
+                
+                <form class="query-form" id="queryForm">
+                    <div class="form-group">
+                        <label for="studentId">学号</label>
+                        <input type="text" id="studentId" name="studentId" placeholder="请输入学号" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="studentName">姓名</label>
+                        <input type="text" id="studentName" name="studentName" placeholder="请输入姓名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="examPeriod">考试时期</label>
+                        <select id="examPeriod" name="examPeriod" required>
+                            <option value="">请选择考试时期</option>
+                            <option value="2025h1">2025年上半年</option>
+                            <option value="2024h2">2024年下半年</option>
+                            <option value="2024h1">2024年上半年</option>
+                            <option value="2023h2">2023年下半年</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">查询成绩</button>
+                </form>
+            </section>
+
+            <!-- 功能特色 -->
+            <section class="features-section">
+                <div class="section-header">
+                    <h2>系统特色</h2>
+                    <p>为您提供便捷的成绩查询服务</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="icons/网安.png" alt="安全">
+                        </div>
+                        <h3>安全可靠</h3>
+                        <p>采用先进的加密技术，保护您的个人信息安全</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="icons/事业单位.png" alt="快速">
+                        </div>
+                        <h3>查询快速</h3>
+                        <p>秒级响应，快速获取您的成绩信息</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <img src="icons/个人中心.png" alt="便捷">
+                        </div>
+                        <h3>操作便捷</h3>
+                        <p>简洁直观的界面设计，操作简单易用</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 成绩查询系统. 保留所有权利.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

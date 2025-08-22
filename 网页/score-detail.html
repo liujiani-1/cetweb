@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩详情 - 成绩查询系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="icons/logo.png" alt="Logo" class="logo">
+                <span class="brand-text">成绩查询系统</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="#" class="nav-link active">成绩查询</a>
+                <a href="#" class="nav-link">个人中心</a>
+            </div>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 页面标题 -->
+            <section class="page-header">
+                <h1>成绩详情</h1>
+                <p>查看您的详细成绩信息</p>
+            </section>
+
+            <!-- 学生信息 -->
+            <section class="student-info">
+                <div class="info-card">
+                    <h2>学生信息</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>学号：</label>
+                            <span id="displayStudentId">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>姓名：</label>
+                            <span id="displayStudentName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>考试时期：</label>
+                            <span id="displayExamPeriod">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 成绩详情 -->
+            <section class="score-details">
+                <div class="score-card">
+                    <h2>成绩详情</h2>
+                    <div class="score-summary">
+                        <div class="total-score">
+                            <span class="score-label">总分</span>
+                            <span class="score-value" id="totalScore">-</span>
+                        </div>
+                        <div class="score-status">
+                            <span class="status-label">状态</span>
+                            <span class="status-value" id="scoreStatus">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-scores">
+                        <h3>各科目成绩</h3>
+                        <div class="subject-grid" id="subjectGrid">
+                            <!-- 科目成绩将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 操作按钮 -->
+            <section class="action-buttons">
+                <button class="btn btn-primary" onclick="goBack()">返回</button>
+                <button class="btn btn-secondary" onclick="printScore()">打印成绩</button>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 成绩查询系统. 保留所有权利.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 页面加载时获取URL参数并显示成绩
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('studentId');
+            const studentName = urlParams.get('studentName');
+            const examPeriod = urlParams.get('examPeriod');
+            
+            // 显示学生信息
+            document.getElementById('displayStudentId').textContent = studentId || '-';
+            document.getElementById('displayStudentName').textContent = studentName || '-';
+            document.getElementById('displayExamPeriod').textContent = examPeriod || '-';
+            
+            // 模拟成绩数据（实际应用中应该从服务器获取）
+            displayScoreData(studentId, studentName, examPeriod);
+        };
+
+        // 显示成绩数据
+        function displayScoreData(studentId, studentName, examPeriod) {
+            // 模拟成绩数据
+            const mockScores = {
+                '2025h1': {
+                    total: 85,
+                    status: '通过',
+                    subjects: [
+                        { name: '计算机基础', score: 88, pass: true },
+                        { name: '网络技术', score: 82, pass: true },
+                        { name: '数据库原理', score: 85, pass: true },
+                        { name: '程序设计', score: 87, pass: true },
+                        { name: '操作系统', score: 83, pass: true }
+                    ]
+                },
+                '2024h2': {
+                    total: 78,
+                    status: '通过',
+                    subjects: [
+                        { name: '高等数学', score: 75, pass: true },
+                        { name: '线性代数', score: 80, pass: true },
+                        { name: '概率统计', score: 79, pass: true },
+                        { name: '大学英语', score: 76, pass: true }
+                    ]
+                },
+                '2024h1': {
+                    total: 82,
+                    status: '通过',
+                    subjects: [
+                        { name: '数据结构', score: 85, pass: true },
+                        { name: '算法设计', score: 80, pass: true },
+                        { name: '软件工程', score: 81, pass: true }
+                    ]
+                },
+                '2023h2': {
+                    total: 76,
+                    status: '通过',
+                    subjects: [
+                        { name: '计算机组成', score: 78, pass: true },
+                        { name: '计算机网络', score: 75, pass: true },
+                        { name: '编译原理', score: 75, pass: true }
+                    ]
+                }
+            };
+
+            const scoreData = mockScores[examPeriod] || mockScores['2025h1'];
+            
+            // 显示总分和状态
+            document.getElementById('totalScore').textContent = scoreData.total;
+            document.getElementById('scoreStatus').textContent = scoreData.status;
+            
+            // 生成科目成绩HTML
+            const subjectGrid = document.getElementById('subjectGrid');
+            subjectGrid.innerHTML = '';
+            
+            scoreData.subjects.forEach(subject => {
+                const subjectDiv = document.createElement('div');
+                subjectDiv.className = 'subject-item';
+                subjectDiv.innerHTML = `
+                    <div class="subject-name">${subject.name}</div>
+                    <div class="subject-score ${subject.pass ? 'pass' : 'fail'}">${subject.score}</div>
+                    <div class="subject-status ${subject.pass ? 'pass' : 'fail'}">${subject.pass ? '通过' : '未通过'}</div>
+                `;
+                subjectGrid.appendChild(subjectDiv);
+            });
+        }
+
+        // 返回成绩列表界面
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // 打印成绩
+        function printScore() {
+            window.print();
+        }
+    </script>
+</body>
+</html> 
